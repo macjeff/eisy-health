@@ -1,0 +1,570 @@
+{
+  "editors": [
+    {
+      "id": "ED_CONTROLLER_ST",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "Not Connected",
+            "1": "Connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_hours",
+      "ranges": [
+        {
+          "uom": "20",
+          "min": 0,
+          "max": 100000,
+          "step": 0.1,
+          "prec": 1
+        }
+      ]
+    },
+    {
+      "id": "eh_bool",
+      "ranges": [
+        {
+          "subset": "0,1",
+          "uom": "25",
+          "names": {
+            "0": "False",
+            "1": "True"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_count",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 1000000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "eh_pct",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": 0,
+          "max": 100,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "eh_tempf",
+      "ranges": [
+        {
+          "uom": "17",
+          "min": -40,
+          "max": 300,
+          "step": 0.1,
+          "prec": 1
+        }
+      ]
+    },
+    {
+      "id": "eh_load",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": 0,
+          "max": 1000,
+          "step": 0.01,
+          "prec": 2
+        }
+      ]
+    },
+    {
+      "id": "eh_words",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0",
+          "names": {
+            "0": "None"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_days",
+      "ranges": [
+        {
+          "uom": "10",
+          "min": -1,
+          "max": 9999,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "eh_restart",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "Normal",
+            "1": "Unexpected",
+            "2": "Unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_yesno",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "No",
+            "1": "Yes",
+            "2": "Unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_sys",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "OK",
+            "1": "Updates Waiting",
+            "2": "Needs Attention"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_errst",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-1",
+          "names": {
+            "0": "No Errors",
+            "1": "Errors Found"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_insst",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-1",
+          "names": {
+            "0": "All Responding",
+            "1": "Not Responding"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_zone",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-4",
+          "names": {
+            "0": "OK",
+            "1": "Mismatch",
+            "2": "Changed",
+            "3": "Wrong",
+            "4": "Unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_sync",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-2",
+          "names": {
+            "0": "In Sync",
+            "1": "Not In Sync",
+            "2": "Unknown"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_net",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-1",
+          "names": {
+            "0": "Down",
+            "1": "Connected"
+          }
+        }
+      ]
+    },
+    {
+      "id": "eh_num",
+      "ranges": [
+        {
+          "uom": "56",
+          "min": -1,
+          "max": 1000000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "eh_ms",
+      "ranges": [
+        {
+          "uom": "42",
+          "min": -1,
+          "max": 100000,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    },
+    {
+      "id": "eh_cpu",
+      "ranges": [
+        {
+          "uom": "51",
+          "min": -1,
+          "max": 800,
+          "step": 1,
+          "prec": 0
+        }
+      ]
+    }
+  ],
+  "nodedefs": [
+    {
+      "id": "controller",
+      "name": "EISY Health",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Status",
+          "editor": "ED_CONTROLLER_ST"
+        },
+        {
+          "id": "GV10",
+          "name": "Health Problem",
+          "editor": "eh_bool"
+        },
+        {
+          "id": "GV11",
+          "name": "Problem",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV13",
+          "name": "Last Backup",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV12",
+          "name": "Days Since Backup",
+          "editor": "eh_days"
+        },
+        {
+          "id": "GV14",
+          "name": "Last Restart",
+          "editor": "eh_restart"
+        },
+        {
+          "id": "GV15",
+          "name": "Restarts Last 7 Days",
+          "editor": "eh_count"
+        },
+        {
+          "id": "GV0",
+          "name": "Uptime",
+          "editor": "eh_hours"
+        },
+        {
+          "id": "GV1",
+          "name": "Just Rebooted",
+          "editor": "eh_bool"
+        },
+        {
+          "id": "GV2",
+          "name": "Core Services Down",
+          "editor": "eh_count"
+        },
+        {
+          "id": "GV3",
+          "name": "Disk Used",
+          "editor": "eh_pct"
+        },
+        {
+          "id": "GV16",
+          "name": "Memory Used",
+          "editor": "eh_pct"
+        },
+        {
+          "id": "GV4",
+          "name": "Swap Used",
+          "editor": "eh_pct"
+        },
+        {
+          "id": "GV5",
+          "name": "CPU Temperature",
+          "editor": "eh_tempf"
+        },
+        {
+          "id": "GV8",
+          "name": "Load",
+          "editor": "eh_load"
+        },
+        {
+          "id": "GV9",
+          "name": "Storage Problem",
+          "editor": "eh_bool"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": [
+          {
+            "id": "REFRESH",
+            "name": "Refresh Now",
+            "native": "false"
+          },
+          {
+            "id": "RESTART",
+            "name": "Restart Plugin",
+            "native": "false"
+          }
+        ]
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "ehsystem",
+      "name": "EISY System",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "System",
+          "editor": "eh_sys"
+        },
+        {
+          "id": "GV0",
+          "name": "Updates Available",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV1",
+          "name": "Updates",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV2",
+          "name": "Time Zone",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV3",
+          "name": "Time Zone Check",
+          "editor": "eh_zone"
+        },
+        {
+          "id": "GV4",
+          "name": "Clock",
+          "editor": "eh_sync"
+        },
+        {
+          "id": "GV5",
+          "name": "Internet",
+          "editor": "eh_net"
+        },
+        {
+          "id": "GV6",
+          "name": "Ping Time",
+          "editor": "eh_ms"
+        },
+        {
+          "id": "GV7",
+          "name": "IoX Version",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV8",
+          "name": "PG3x Version",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV9",
+          "name": "eisy-ui Version",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV10",
+          "name": "UDX Version",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV11",
+          "name": "FreeBSD Version",
+          "editor": "eh_words"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "eherrors",
+      "name": "EISY Errors",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Errors",
+          "editor": "eh_errst"
+        },
+        {
+          "id": "GV0",
+          "name": "Program Errors Last Hour",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV1",
+          "name": "Queue Full Last Hour",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV2",
+          "name": "Possible Program Loop",
+          "editor": "eh_yesno"
+        },
+        {
+          "id": "GV3",
+          "name": "Loop Program",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV4",
+          "name": "More Program Checks",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV5",
+          "name": "Plugin Error",
+          "editor": "eh_yesno"
+        },
+        {
+          "id": "GV6",
+          "name": "Plugins Not Connected",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV7",
+          "name": "More Plugin Checks",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV8",
+          "name": "IoX Restarted",
+          "editor": "eh_yesno"
+        },
+        {
+          "id": "GV9",
+          "name": "IoX CPU",
+          "editor": "eh_cpu"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "ehinsteon",
+      "name": "EISY Insteon",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Insteon",
+          "editor": "eh_insst"
+        },
+        {
+          "id": "GV0",
+          "name": "Insteon Devices",
+          "editor": "eh_count"
+        },
+        {
+          "id": "GV1",
+          "name": "Not Responding",
+          "editor": "eh_count"
+        },
+        {
+          "id": "GV2",
+          "name": "First Not Responding",
+          "editor": "eh_words"
+        },
+        {
+          "id": "GV3",
+          "name": "Blank Status",
+          "editor": "eh_count"
+        },
+        {
+          "id": "GV4",
+          "name": "Disabled",
+          "editor": "eh_count"
+        },
+        {
+          "id": "GV5",
+          "name": "More Insteon Checks",
+          "editor": "eh_words"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    }
+  ],
+  "linkdefs": []
+}
