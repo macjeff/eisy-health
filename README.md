@@ -2,6 +2,8 @@
 
 EISY Health tells you when your eisy itself has a problem, and says what it is in plain words. It also shows your last System backup, updates that are waiting, and whether the last restart was normal or a power loss or crash. One Health Problem value covers stopped core services, storage errors, an almost full disk, high memory or swap, a hot CPU, a missing or old backup, unexpected restarts, a wrong or changed time zone, a clock out of sync, internet loss, program errors, a full queue, a possible looping program, a plugin that is not connected and Insteon devices that are not responding, so one program can watch everything. Four nodes keep it readable: EISY Health for health and backups; EISY System for updates, time zone, clock, internet and versions; EISY Errors for program errors, loops, plugin errors and how busy IoX is; and EISY Insteon for device counts, devices not responding and blank status. It only reads and never changes anything or sends a command to a device. To set up, tick Allow API Access on the plugin page, press Save and restart the plugin, then make one program that notifies you when Health Problem is True. No other settings are needed. Coming soon, also free: Plugin Watch, Program Watch and Insteon Watch. Free. FULLY COMPATIBLE WITH NEW EISY PLUGINS.
 
+**Support:** this plugin is read only and only reads data from your eisy. Universal Devices does not support it. If you have a problem, please post in the EISY Health forum and we will do our best to fix it. For EISY only, not Polisy. Not every EISY model will support all features.
+
 ![EISY Health on the eisy](eisy_health_nodes.png)
 
 ## Instructions
