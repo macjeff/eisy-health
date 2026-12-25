@@ -50,3 +50,8 @@ Put 0 in a limit to turn that check off. -1 or Unknown means a value could not b
 - **Plugin Watch** - which plugin stopped, and help getting it going again
 - **Program Watch** - programs that stop loading after a restart
 - **Insteon Watch** - deeper care for Insteon devices
+
+## 1.0.1 - December 25, 2026
+
+- Values your EISY does not report now show Not Supported instead of 0.
+- Added a support note.

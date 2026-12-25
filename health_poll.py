@@ -21,6 +21,8 @@ BACKUP = '/var/eisyui/eisy-backup'
 SERVICES = (('IoX', 'isy-freebsd-x64'), ('UDX', 'udx-freebsd-x64'),
             ('PG3x', '@universaldevices/pg3x/bin/pg3.js'), ('eisy-ui', 'dist/server/index.js'))
 ERROR_EVERY = 900
+# main node values that come from the hardware or system; not every EISY model has them all
+HARDWARE = ('GV0', 'GV1', 'GV2', 'GV3', 'GV4', 'GV5', 'GV8', 'GV9', 'GV12', 'GV14', 'GV15', 'GV16')
 LOCK = threading.Lock()
 
 
@@ -377,11 +379,26 @@ def publish(ctrl, nodes):
                 shown[(address, driver)] = word
             except Exception as ex:
                 LOGGER.error('EISY Health: word %s failed: %s', driver, ex)
+    # say so on the screen, instead of leaving a 0, for anything this EISY cannot report
+    units = {d['driver']: d['uom'] for d in health_nodes.drivers_for('controller')}
+    for k in HARDWARE:
+        if k in nodes['ctl'][0]:
+            continue
+        number, word = {'GV1': (2, 'Not Supported'), 'GV9': (2, 'Not Supported'),
+                        'GV14': (2, 'Unknown')}.get(k, (0, 'Not Supported'))
+        try:
+            ctrl.setDriver(k, number, uom=25, text=word, force=True)
+        except Exception as ex:
+            LOGGER.error('EISY Health: setDriver %s failed: %s', k, ex)
     # the main node last, so a program on Health Problem finds the details already there
     for address in sorted(nodes, key=lambda a: a == 'ctl'):
         for k, v in nodes[address][0].items():
             try:
-                targets[address].setDriver(k, v)
+                if address == 'ctl':
+                    # give the unit each time: it changes while a value shows Not Supported
+                    targets[address].setDriver(k, v, uom=units[k])
+                else:
+                    targets[address].setDriver(k, v)
             except Exception as ex:
                 LOGGER.error('EISY Health: setDriver %s failed: %s', k, ex)
     ctrl.setDriver('ST', 1)
