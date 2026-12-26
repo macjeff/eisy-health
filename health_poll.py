@@ -280,7 +280,18 @@ def _loops(ctrl, p, early):
     except Exception as ex:
         LOGGER.warning('EISY Health: program list not understood: %s', ex)
         return None
-    return checks.loops(state, recent, (p or {}).get('ignore_programs'), time.time())
+    names = checks.loops(state, recent, (p or {}).get('ignore_programs'), time.time())
+    if not names:
+        return names
+    # watch the suspects for a minute: only a program that keeps re-running is a loop
+    samples = [checks.run_times(out)]
+    for _ in range(checks.CONFIRM_READS):
+        time.sleep(checks.CONFIRM_GAP)
+        again = _rest(ctrl, '/rest/programs?subfolders=true')
+        if not again:
+            return None
+        samples.append(checks.run_times(again))
+    return checks.still_running(names, samples)
 
 
 def collect(ctrl, force):

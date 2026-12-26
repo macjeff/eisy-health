@@ -23,7 +23,7 @@ It watches the eisy itself and only reads. It never changes anything and never s
 
 **EISY System** - updates waiting and their names (install them from the System page or the Plugins dashboard), time zone, clock, internet connection and response time, and the installed versions. Time Zone Check shows Mismatch when IoX and the eisy disagree, and Changed for two days after the zone changes.
 
-**EISY Errors** - program errors and queue full messages in the last hour, a possible program loop with the program's name, plugins that are switched on but not connected, whether IoX restarted by itself, and how busy IoX is. A loop is *possible* when a program had just run on three checks in a row; put programs that are meant to run all the time in ignore_programs.
+**EISY Errors** - program errors and queue full messages in the last hour, a possible program loop with the program's name, plugins that are switched on but not connected, whether IoX restarted by itself, and how busy IoX is. A loop is *possible* when a program had just run on three checks in a row and then ran again at least every 20 seconds while it was watched for one more minute; put programs that are meant to run all the time in ignore_programs.
 
 **EISY Insteon** (only when you have Insteon devices) - how many there are, how many are not responding and the first one's name, blank status and disabled devices. Some battery devices show a blank status normally.
 
@@ -55,3 +55,8 @@ Put 0 in a limit to turn that check off. -1 or Unknown means a value could not b
 
 - Values your EISY does not report now show Not Supported instead of 0.
 - Added a support note.
+
+## 1.0.2 - December 25, 2026
+
+- Program loop is reported only if the program keeps running while it is watched for one minute, so busy programs are no longer flagged.
+

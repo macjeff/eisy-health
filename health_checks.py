@@ -17,6 +17,8 @@ PACKAGES = (('isy', 'IoX'), ('pg3x', 'PG3x'), ('eisyui', 'eisy-ui'), ('udx', 'UD
 LOOP_CHECKS = 3
 LOOP_GAP = 240
 RECENT = 90
+CONFIRM_READS = 3
+CONFIRM_GAP = 20
 
 
 def run(args, t=10):
@@ -141,6 +143,22 @@ def recent_programs(xml, now):
         if 0 <= (now - when).total_seconds() < RECENT:
             found[prog.get('id')] = prog.findtext('name') or prog.get('id')
     return found
+
+
+def run_times(xml):
+    """{name: when it last ran} for every program, as the engine writes it."""
+    found = {}
+    for prog in ET.fromstring(xml).iter('program'):
+        last = prog.findtext('lastRunTime')
+        if last and prog.get('folder') != 'true':
+            found.setdefault(prog.findtext('name') or prog.get('id'), []).append(last.strip())
+    return {name: sorted(times) for name, times in found.items()}
+
+
+def still_running(names, samples):
+    """Only the programs that ran again between every pair of reads."""
+    return [n for n in names
+            if all(n in b and a.get(n) != b[n] for a, b in zip(samples, samples[1:]))]
 
 
 def loops(state, recent, ignore, when):
