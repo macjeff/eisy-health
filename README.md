@@ -1,5 +1,7 @@
 # EISY Health
 
+**NEW:** Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
+
 EISY Health tells you when your eisy itself has a problem, and says what it is in plain words. It also shows your last System backup, updates that are waiting, and whether the last restart was normal or a power loss or crash. One Health Problem value covers stopped core services, storage errors, an almost full disk, high memory or swap, a hot CPU, a missing or old backup, unexpected restarts, a wrong or changed time zone, a clock out of sync, internet loss, program errors, a full queue, a possible looping program, a plugin that is not connected and Insteon devices that are not responding, so one program can watch everything. Four nodes keep it readable: EISY Health for health and backups; EISY System for updates, time zone, clock, internet and versions; EISY Errors for program errors, loops, plugin errors and how busy IoX is; and EISY Insteon for device counts, devices not responding and blank status. It only reads and never changes anything or sends a command to a device. To set up, tick Allow API Access on the plugin page, press Save and restart the plugin, then make one program that notifies you when Health Problem is True. No other settings are needed. Coming soon, also free: Plugin Watch, Program Watch and Insteon Watch. Free. FULLY COMPATIBLE WITH NEW EISY PLUGINS.
 
 **Support:** this plugin is read only and only reads data from your eisy. Universal Devices does not support it. If you have a problem, please post in the EISY Health forum and we will do our best to fix it. For EISY only, not Polisy. Not every EISY model will support all features.
@@ -60,3 +62,28 @@ Put 0 in a limit to turn that check off. -1 or Unknown means a value could not b
 
 - Program loop is reported only if the program keeps running while it is watched for one minute, so busy programs are no longer flagged.
 
+## Phone alerts (UD Mobile)
+
+Supports direct UD Mobile alerts, with no program to write: a health problem (with what it is), the eisy having just rebooted, and updates waiting. Off until you turn them on.
+
+1. On your phone, install the UD Mobile app, sign in to this eisy and allow notifications.
+2. In this plugin's Configuration, add a custom parameter named `phone_alerts` with the value `yes`, and Save.
+3. Optional: to alert one UD Mobile group only, add `alert_group` with the group's name exactly as UD Mobile shows it.
+4. Optional: add `alert_skip` with the alerts you do not want, separated by commas: problem, reboot, updates.
+5. Reload the eisy page, open the EISY Health Controller node and press **Send Test Alert**.
+
+## Alexa alerts
+
+Supports Alexa alerts (requires the Alexa Devices plugin): your Echo or speaker group says the same alerts. Off until you turn them on.
+
+1. Install **Alexa Devices**, version 2.1 or newer, from the eisy plugin store, and sign it in to Amazon. Page: https://github.com/macjeff/alexa-devices-eisy Forum: https://forum.universal-devices.com/topic/47873-alexa-devices-21-speaks-for-other-plugins/
+2. In this plugin's Configuration, add `alexa_alerts` with the value `yes`, and Save.
+3. Choose the Echo or speaker group: `alexa_device` is its number; leave it empty or 0 for All Devices. To find the number of another one: on the Alexa Devices Announcements node use Set Target to pick it, then open http://YOUR-EISY-ADDRESS/rest/nodes/NODE-ADDRESS in a web browser (NODE-ADDRESS is the address shown for that node in the Nodes list, such as n057_say) and sign in with your eisy login. On the line that names your Echo or group, the number after value= is what to type. Do not count places in the list, because numbers can be skipped. Speaker groups work too, so one group can reach many Echos.
+4. Optional: `alexa_message` for your own wording, with {what} where the alert goes. Start it with `[announce]` for a chime.
+5. Press **Send Test Alert**. The Echo says it within a few seconds.
+
+`alert_skip` applies to both. Alerts are checked once a minute, starting a few minutes after the plugin starts. They are extra notice only.
+
+## Plugin notices
+
+The messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears. Alexa speaks on the Echo or speaker group set in `alexa_device` (empty or 0 is All Devices) and needs the Alexa Devices plugin.
