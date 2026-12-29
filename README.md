@@ -71,6 +71,9 @@ This plugin is read only and only reads data from your eisy. Universal Devices d
 - It does everything ST Inventory does, plus Zigbee and Matter counts.
 - Nothing else changed. Your existing programs and settings keep working.
 
+## 2.0.1 - December 29, 2026
+- If Allow API Access is not ticked, the message on the plugin page now says so plainly, including that the EISY Inventory node will not appear until it is.
+
 ## Phone alerts (UD Mobile)
 
 Supports direct UD Mobile alerts, with no program to write: a health problem (with what it is), the eisy having just rebooted, and updates waiting. Off until you turn them on.

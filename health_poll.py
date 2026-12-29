@@ -154,8 +154,9 @@ def _rest(ctrl, path):
             break
         time.sleep(1)
     if isy.unauthorized:
-        ctrl.poly.Notices['eh_access'] = ('EISY Health cannot read program errors, loops or Insteon devices. Tick '
-                                          'Allow API Access on this plugin page, press Save, then restart the plugin.')
+        ctrl.poly.Notices['eh_access'] = ('ACTION NEEDED: tick Allow API Access on this plugin page, press Save, then restart the plugin. '
+                                          'Until then the EISY Inventory node will not appear, and program errors, loops and '
+                                          'Insteon devices are not checked.')
         return None
     try:
         out = isy.cmd(path)
