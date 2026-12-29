@@ -169,6 +169,8 @@ def _rest(ctrl, path):
 
 def _error_log(ctrl):
     out = _rest(ctrl, '/rest/log/error')
+    if out is not None:
+        ctrl._eh_loglines = sum(1 for x in out.split('\n') if x.strip())
     return None if out is None else out[-4000000:]
 
 
@@ -250,7 +252,7 @@ def _slow(ctrl, force, early):
         return last[1]
     rows = checks.plugin_rows()
     found = {'updates': checks.updates(rows), 'net': checks.internet(), 'clock': checks.clock_status(),
-             'insteon': None, 'iox_zone': ''}
+             'insteon': None, 'inventory': None, 'iox_zone': ''}
     if not early or force:
         out = _rest(ctrl, '/rest/time')
         m = re.search(r'<TzId>(.*?)</TzId>', out or '')
@@ -261,6 +263,19 @@ def _slow(ctrl, force, early):
                 found['insteon'] = checks.insteon(nodes, status)
             except Exception as ex:
                 LOGGER.warning('EISY Health: Insteon check failed: %s', ex)
+        if nodes:
+            try:
+                time.sleep(1)
+                progs = _rest(ctrl, '/rest/programs?subfolders=true')
+                time.sleep(1)
+                ivars = _rest(ctrl, '/rest/vars/get/1')
+                time.sleep(1)
+                svars = _rest(ctrl, '/rest/vars/get/2')
+                time.sleep(1)
+                net = _rest(ctrl, '/rest/networking/resources')
+                found['inventory'] = checks.inventory(nodes, progs, ivars, svars, net, rows)
+            except Exception as ex:
+                LOGGER.warning('EISY Health: inventory counts failed: %s', ex)
     # right after a restart nothing from the engine is read, so look again soon
     ctrl._eh_slow = (0 if early else now, found)
     return found
@@ -355,6 +370,16 @@ def collect(ctrl, force):
     ctrl._eh_busy = busy
     ev['ST'] = 1 if (ev['GV0'] > 0 or ev['GV1'] > 0 or looping or ev['GV5'] == 1 or restarted) else 0
     nodes['errors'] = (ev, ew)
+
+    # Inventory: plain counts, only when the eisy answered
+    inv = slow.get('inventory')
+    if inv:
+        inv = dict(inv)
+        lines = getattr(ctrl, '_eh_loglines', None)
+        if lines is not None:
+            inv['GV10'] = lines
+        inv['ST'] = 0 if min(inv.values()) >= 0 else 1
+        nodes['inventory'] = (inv, {})
 
     # Insteon, only where there are Insteon devices
     found = slow['insteon']

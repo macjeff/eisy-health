@@ -198,3 +198,49 @@ def insteon(nodes_xml, status_xml):
     if not devices:
         return None
     return {'devices': devices, 'silent': silent, 'blank': blank, 'disabled': disabled}
+
+
+def _root(xml):
+    try:
+        return ET.fromstring(xml)
+    except (ET.ParseError, TypeError, ValueError):
+        return None
+
+
+def inventory(nodes_xml, progs_xml, ivars_xml, svars_xml, net_xml, rows):
+    """Plain counts for the Inventory node. -1 means that count could not be read."""
+    v = {'GV%d' % i: -1 for i in range(14)}
+    root = _root(nodes_xml)
+    if root is not None:
+        nodes, groups, folders = root.findall('node'), root.findall('group'), root.findall('folder')
+        zwave = plugin = insteon = zigbee = matter = 0
+        for node in nodes:
+            address = node.findtext('address') or ''
+            family = (node.findtext('family') or '').strip()
+            if family == '14':
+                zigbee += 1
+            elif family == '15':
+                matter += 1
+            elif re.match(r'^Z[WY]\d+', address) or family in ('12', '4'):
+                zwave += 1
+            elif re.match(r'^n\d+', address):
+                plugin += 1
+            else:
+                insteon += 1
+        v.update(GV0=len(nodes) + len(groups) + len(folders), GV1=len(groups), GV2=insteon,
+                 GV3=zwave, GV4=plugin, GV5=len(folders), GV12=zigbee, GV13=matter)
+    root = _root(progs_xml)
+    if root is not None:
+        v['GV6'] = sum(1 for p in root.iter('program') if p.get('folder') != 'true')
+    for key, xml in (('GV7', ivars_xml), ('GV8', svars_xml)):
+        root = _root(xml)
+        if root is not None:
+            v[key] = len(list(root.iter('var')))
+    root = _root(net_xml)
+    if root is not None:
+        v['GV9'] = len(list(root.iter('NetRule')))
+    elif net_xml and 'RES.CFG' in net_xml:
+        v['GV9'] = 0
+    if rows is not None:
+        v['GV11'] = len(rows)
+    return v

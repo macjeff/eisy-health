@@ -8,7 +8,8 @@ import udi_interface
 HERE = os.path.dirname(os.path.abspath(__file__))
 NODES = {'system': ('ehsystem', 'EISY System'),
          'errors': ('eherrors', 'EISY Errors'),
-         'insteon': ('ehinsteon', 'EISY Insteon')}
+         'insteon': ('ehinsteon', 'EISY Insteon'),
+         'inventory': ('ehinventory', 'EISY Inventory')}
 
 
 def drivers_for(nodedef_id):

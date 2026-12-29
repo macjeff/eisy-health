@@ -299,6 +299,19 @@
           "prec": 0
         }
       ]
+    },
+    {
+      "id": "eh_invst",
+      "ranges": [
+        {
+          "uom": "25",
+          "subset": "0-1",
+          "names": {
+            "0": "All Counted",
+            "1": "Some Not Counted"
+          }
+        }
+      ]
     }
   ],
   "nodedefs": [
@@ -602,6 +615,96 @@
           "id": "GV5",
           "name": "More Insteon Checks",
           "editor": "eh_words"
+        }
+      ],
+      "cmds": {
+        "sends": [],
+        "accepts": []
+      },
+      "links": {
+        "ctl": [],
+        "rsp": []
+      }
+    },
+    {
+      "id": "ehinventory",
+      "name": "EISY Inventory",
+      "icon": "GenericCtl",
+      "properties": [
+        {
+          "id": "ST",
+          "name": "Inventory",
+          "editor": "eh_invst"
+        },
+        {
+          "id": "GV0",
+          "name": "Devices",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV1",
+          "name": "Scenes",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV2",
+          "name": "Insteon Devices",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV3",
+          "name": "Z-Wave Devices",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV12",
+          "name": "Zigbee Devices",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV13",
+          "name": "Matter Devices",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV4",
+          "name": "Plugin Nodes",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV5",
+          "name": "Device Folders",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV6",
+          "name": "Programs",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV7",
+          "name": "Integer Variables",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV8",
+          "name": "State Variables",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV9",
+          "name": "Network Resources",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV10",
+          "name": "Error Log Lines",
+          "editor": "eh_num"
+        },
+        {
+          "id": "GV11",
+          "name": "Plugins Installed",
+          "editor": "eh_num"
         }
       ],
       "cmds": {

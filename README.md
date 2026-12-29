@@ -1,12 +1,10 @@
 # EISY Health
 
-**NEW:** Now supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
+NEW in 2.0: EISY Inventory, a new node with plain counts of what is on your eisy (devices, scenes, Insteon, Z-Wave, Zigbee, Matter, programs, variables and more). It does everything ST Inventory does, plus Zigbee and Matter counts.
 
-EISY Health tells you when your eisy itself has a problem, and says what it is in plain words. It also shows your last System backup, updates that are waiting, and whether the last restart was normal or a power loss or crash. One Health Problem value covers stopped core services, storage errors, an almost full disk, high memory or swap, a hot CPU, a missing or old backup, unexpected restarts, a wrong or changed time zone, a clock out of sync, internet loss, program errors, a full queue, a possible looping program, a plugin that is not connected and Insteon devices that are not responding, so one program can watch everything. Four nodes keep it readable: EISY Health for health and backups; EISY System for updates, time zone, clock, internet and versions; EISY Errors for program errors, loops, plugin errors and how busy IoX is; and EISY Insteon for device counts, devices not responding and blank status. It only reads and never changes anything or sends a command to a device. To set up, tick Allow API Access on the plugin page, press Save and restart the plugin, then make one program that notifies you when Health Problem is True. No other settings are needed. Coming soon, also free: Plugin Watch, Program Watch and Insteon Watch. Free.
+Also supports UD Mobile and Alexa direct alerts (requires the [Alexa Devices plugin](https://github.com/macjeff/alexa-devices-eisy)).
 
-**Support:** this plugin is read only and only reads data from your eisy. Universal Devices does not support it. If you have a problem, please post in the EISY Health forum and we will do our best to fix it. For EISY only, not Polisy. Not every EISY model will support all features.
-
-![EISY Health on the eisy](eisy_health_nodes.png)
+EISY Health tells you when your eisy itself has a problem, and says what it is in plain words. It shows your last System backup, updates that are waiting, whether the last restart was normal or a power loss, a wrong time zone, a possible program loop, plugin errors and Insteon devices that are not responding. One Health Problem value covers them all, so one program can watch everything. Read only. Tick Allow API Access for the program and Insteon checks.
 
 ## Instructions
 
@@ -28,6 +26,8 @@ It watches the eisy itself and only reads. It never changes anything and never s
 **EISY Errors** - program errors and queue full messages in the last hour, a possible program loop with the program's name, plugins that are switched on but not connected, whether IoX restarted by itself, and how busy IoX is. A loop is *possible* when a program had just run on three checks in a row and then ran again at least every 20 seconds while it was watched for one more minute; put programs that are meant to run all the time in ignore_programs.
 
 **EISY Insteon** (only when you have Insteon devices) - how many there are, how many are not responding and the first one's name, blank status and disabled devices. Some battery devices show a blank status normally.
+
+**EISY Inventory** - plain counts of what is on your eisy: devices (devices, scenes and folders together), scenes, Insteon, Z-Wave, Zigbee, Matter and plugin nodes, device folders, programs, integer and state variables, network resources, lines in the error log and plugins installed. Counted every 15 minutes; needs Allow API Access. It does everything ST Inventory does, plus Zigbee and Matter counts.
 
 ### Settings (all optional)
 
@@ -53,14 +53,23 @@ Put 0 in a limit to turn that check off. -1 or Unknown means a value could not b
 - **Program Watch** - programs that stop loading after a restart
 - **Insteon Watch** - deeper care for Insteon devices
 
-## 1.0.1 - December 25, 2026
+## Support
+
+This plugin is read only and only reads data from your eisy. Universal Devices does not support it. If you have a problem, please post in the EISY Health forum and we will do our best to fix it. For EISY only, not Polisy. Not every EISY model will support all features. A value your EISY does not report shows Not Supported.
+
+## 1.0.1
 
 - Values your EISY does not report now show Not Supported instead of 0.
-- Added a support note.
 
 ## 1.0.2 - December 25, 2026
 
 - Program loop is reported only if the program keeps running while it is watched for one minute, so busy programs are no longer flagged.
+
+## 2.0.0 - December 29, 2026
+
+- New EISY Inventory node: plain counts of devices (devices, scenes and folders together), scenes, Insteon, Z-Wave, Zigbee, Matter and plugin nodes, device folders, programs, integer and state variables, network resources, lines in the error log and plugins installed. Counted every 15 minutes. Needs Allow API Access.
+- It does everything ST Inventory does, plus Zigbee and Matter counts.
+- Nothing else changed. Your existing programs and settings keep working.
 
 ## Phone alerts (UD Mobile)
 
@@ -87,5 +96,3 @@ Supports Alexa alerts (requires the Alexa Devices plugin): your Echo or speaker 
 ## Plugin notices
 
 The messages this plugin shows on its own page about a problem (a failed sign-in, a lost connection and the like) can also alert you. Each is a separate setting, off until you add it: add a custom parameter named `Alert on plugin problem to UD Mobile` with the value `yes`, and/or one named `Alert on plugin problem to Alexa` with the value `yes`, then Save. Optional: `notice_group` sends the UD Mobile ones to another group than `alert_group`. Each problem is sent once, when it first appears. Alexa speaks on the Echo or speaker group set in `alexa_device` (empty or 0 is All Devices) and needs the Alexa Devices plugin.
-
-FULLY COMPATIBLE WITH NEW EISY PLUGINS.
