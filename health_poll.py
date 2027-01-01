@@ -73,8 +73,44 @@ def count_errors(text, now):
     return prog, que
 
 
-def restarts(text, now):
-    """From `last -y`: (0 normal / 1 unexpected / 2 unknown, boots in the last 7 days)."""
+def plug_on_since(host):
+    """When a Kasa smart plug (local protocol, no sign-in) was last switched on; None if it cannot be read."""
+    import json
+    import socket
+    import struct
+    def scramble(text):
+        key, out = 171, bytearray()
+        for ch in text.encode():
+            key ^= ch
+            out.append(key)
+        return struct.pack('>I', len(text)) + bytes(out)
+    try:
+        with socket.create_connection((host, 9999), timeout=3) as s:
+            s.settimeout(3)
+            s.sendall(scramble('{"system":{"get_sysinfo":{}}}'))
+            data = b''
+            while len(data) < 4 or len(data) < struct.unpack('>I', data[:4])[0] + 4:
+                more = s.recv(4096)
+                if not more:
+                    break
+                data += more
+        key, text = 171, []
+        for ch in data[4:]:
+            text.append(chr(key ^ ch))
+            key = ch
+        info = json.loads(''.join(text))['system']['get_sysinfo']
+        if info.get('relay_state') != 1 or not info.get('on_time'):
+            return None
+        return datetime.datetime.now() - datetime.timedelta(seconds=int(info['on_time']))
+    except Exception as ex:
+        LOGGER.warning('EISY Health: power plug not read: %s', ex)
+        return None
+
+
+def restarts(text, now, plug=None):
+    """From `last -y`: (0 normal / 1 unexpected / 2 unknown, boots in the last 7 days).
+    plug: optional function returning when the eisy's power plug was switched on. A boot a moment
+    after the plug came on is a power cycle done on purpose, so it counts as normal."""
     events = []
     for line in text.split('\n'):
         m = LAST.match(line)
@@ -87,10 +123,15 @@ def restarts(text, now):
             continue
         events.append((kind, t))
     state = 2
-    for i, (kind, _) in enumerate(events):
+    for i, (kind, when) in enumerate(events):
         if kind == 'boot time':
             if i + 1 < len(events):
                 state = 0 if events[i + 1][0] == 'shutdown time' else 1
+            if state == 1 and plug is not None:
+                on = plug()
+                # `last` shows minutes only, so allow a minute before and four after
+                if on is not None and -60 <= (when - on).total_seconds() <= 240:
+                    state = 0
             break
     week = sum(1 for k, t in events if k == 'boot time' and (now - t).total_seconds() < 7 * 86400)
     return state, week
@@ -241,7 +282,9 @@ def general(ctrl):
     vals['GV12'], words['GV13'] = backup_info(now)
     out = _run(['last', '-y'])
     if out:
-        vals['GV14'], vals['GV15'] = restarts(out, datetime.datetime.now())
+        host = str((p or {}).get('power_plug_ip') or '').strip()
+        vals['GV14'], vals['GV15'] = restarts(out, datetime.datetime.now(),
+                                              (lambda: plug_on_since(host)) if host else None)
     return p, vals, words, down, up
 
 
@@ -306,7 +349,11 @@ def _loops(ctrl, p, early):
         again = _rest(ctrl, '/rest/programs?subfolders=true')
         if not again:
             return None
-        samples.append(checks.run_times(again))
+        try:
+            samples.append(checks.run_times(again))
+        except Exception as ex:
+            LOGGER.warning('EISY Health: program list not understood on the second read: %s', ex)
+            return None
     return checks.still_running(names, samples)
 
 
