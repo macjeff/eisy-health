@@ -81,6 +81,10 @@ This plugin is read only and only reads data from your eisy. Universal Devices d
 - New optional setting power_plug_ip: the address of a Kasa smart plug the eisy is plugged into. A restart a moment after that plug was switched on counts as a planned power cycle, not an Unexpected restart. Leave it empty to turn this off.
 - A program list that cannot be read on the second check no longer stops the program loop check.
 
+## 2.1.1 - January 1, 2027
+
+- Looser program-loop alert: a program must now run 4 checks in a row (was 3) before it is reported as a possible loop, and a burst of more than 12 programs running at once (for example after a restart) no longer counts as a loop.
+
 ## Phone alerts (UD Mobile)
 
 Supports direct UD Mobile alerts, with no program to write: a health problem (with what it is), the eisy having just rebooted, and updates waiting. Off until you turn them on.

@@ -14,7 +14,8 @@ ZONE_FILE = '/var/db/zoneinfo'
 ZONE_MEMORY = os.path.join(HERE, 'persist', 'zone.json')
 PACKAGES = (('isy', 'IoX'), ('pg3x', 'PG3x'), ('eisyui', 'eisy-ui'), ('udx', 'UDX'),
             ('FreeBSD-kernel-eisy', 'eisy system'))
-LOOP_CHECKS = 3
+LOOP_CHECKS = 4
+LOOP_BURST = 12  # this many programs running at once is a burst (a restart, a scene), not a loop
 LOOP_GAP = 240
 RECENT = 90
 CONFIRM_READS = 3
@@ -165,6 +166,8 @@ def loops(state, recent, ignore, when):
     """Programs found just run on several checks in a row. state is kept between checks."""
     if when - state.get('at', 0) >= LOOP_GAP:
         old = state.get('streak', {})
+        if len(recent) > LOOP_BURST:
+            recent = {}  # a burst of programs: start counting again afterwards
         state['streak'] = {i: old.get(i, 0) + 1 for i in recent}
         state['names'] = recent
         state['at'] = when
